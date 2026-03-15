@@ -21,15 +21,15 @@ export function HeroSection() {
 
           {/* Heading */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-6">
-            Ship Your SaaS{' '}
+            Generate Pro Product Photos{' '}
             <span className="bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent">
-              10x Faster
+              In Seconds
             </span>
           </h1>
 
           {/* Description */}
           <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 mb-10 max-w-2xl mx-auto">
-            A production-ready Next.js boilerplate with authentication, payments, email, and more. Stop wasting time on boilerplate code.
+            The #1 AI toolkit for eCommerce sellers. Instantly transform raw product shots into stunning lifestyle images for TEMU, Shopee, Amazon, and more.
           </p>
 
           {/* CTA Buttons */}

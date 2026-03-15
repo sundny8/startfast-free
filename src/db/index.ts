@@ -1,13 +1,8 @@
-import { drizzle } from 'drizzle-orm/postgres-js';
-import postgres from 'postgres';
+import { drizzle } from 'drizzle-orm/libsql';
+import { createClient } from '@libsql/client';
 import * as schema from './schema';
 
-const connectionString = process.env.DATABASE_URL;
-
-// For development, create a mock database if no connection string
-const client = connectionString
-  ? postgres(connectionString)
-  : postgres('postgresql://localhost:5432/startfast');
+const client = createClient({ url: 'file:sqlite.db' });
 
 export const db = drizzle(client, { schema });
 

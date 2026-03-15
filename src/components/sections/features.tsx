@@ -1,36 +1,36 @@
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Shield, CreditCard, Mail, Database, Palette, Search } from 'lucide-react';
+import { Zap, Image as ImageIcon, Layout, Coins, Rocket, Smartphone } from 'lucide-react';
 
 const features = [
   {
-    icon: Shield,
-    title: 'Authentication',
-    description: 'Secure authentication with Better-Auth, supporting email/password, OAuth, and magic links.',
+    icon: Zap,
+    title: 'Instant AI Generation',
+    description: 'Transform raw product photos into professional studio-quality shots using state-of-the-art AI.',
   },
   {
-    icon: CreditCard,
-    title: 'Payments',
-    description: 'Stripe integration for subscriptions and one-time payments with webhook handling.',
+    icon: ImageIcon,
+    title: 'Background Replacement',
+    description: 'Place your products in realistic, high-conversion scenes tailored for your target audience.',
   },
   {
-    icon: Mail,
-    title: 'Email',
-    description: 'Transactional emails with Resend. Beautiful templates included.',
+    icon: Layout,
+    title: 'Platform Templates',
+    description: 'One-click presets for TEMU, Shopee, Amazon, and more. Perfect aspect ratios every time.',
   },
   {
-    icon: Database,
-    title: 'Database',
-    description: 'Type-safe database operations with Drizzle ORM and PostgreSQL.',
+    icon: Coins,
+    title: 'Flexible Credit System',
+    description: 'Buy points only when you need them. No expensive photography studio overhead.',
   },
   {
-    icon: Palette,
-    title: 'Dark Mode',
-    description: 'Beautiful dark mode support with next-themes. Automatic system preference detection.',
+    icon: Rocket,
+    title: 'Bulk Export',
+    description: 'Generate and download multiple variations of your product images in one go.',
   },
   {
-    icon: Search,
-    title: 'SEO Optimized',
-    description: 'Built-in SEO best practices with meta tags, Open Graph, and JSON-LD.',
+    icon: Smartphone,
+    title: 'Mobile First',
+    description: 'Upload photos directly from your warehouse using your phone and get results instantly.',
   },
 ];
 

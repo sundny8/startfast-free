@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/theme-toggle';
-import { Menu, X, Zap, User, LogOut } from 'lucide-react';
+import { Menu, X, Zap, User, LogOut, Coins } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
 import { useSession, signOut } from '@/lib/auth-client';
 import { useRouter } from 'next/navigation';
@@ -52,12 +52,29 @@ export function Header() {
             >
               Features
             </Link>
-            <Link
-              href="/#pricing"
-              className="text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors"
-            >
-              Pricing
-            </Link>
+            {session ? (
+              <>
+                <Link
+                  href="/workspace"
+                  className="text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors"
+                >
+                  Workspace
+                </Link>
+                <Link
+                  href="/gallery"
+                  className="text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors"
+                >
+                  Gallery
+                </Link>
+              </>
+            ) : (
+                <Link
+                  href="/#pricing"
+                  className="text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors"
+                >
+                  Pricing
+                </Link>
+            )}
             <Link
               href="/#testimonials"
               className="text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors"
@@ -80,6 +97,12 @@ export function Header() {
 
           {/* Desktop Actions */}
           <div className="hidden md:flex items-center space-x-3">
+            {session && (
+              <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 mr-2 border border-yellow-200 dark:border-yellow-800/50">
+                 <Coins className="h-4 w-4" />
+                 <span className="text-sm font-semibold tracking-tight">120</span>
+              </div>
+            )}
             <ThemeToggle />
             {isPending ? (
               <div className="h-8 w-8 rounded-full bg-slate-200 dark:bg-slate-700 animate-pulse" />
@@ -158,13 +181,32 @@ export function Header() {
               >
                 Features
               </Link>
-              <Link
-                href="/#pricing"
-                className="text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Pricing
-              </Link>
+              {session ? (
+                <>
+                  <Link
+                    href="/workspace"
+                    className="text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Workspace
+                  </Link>
+                  <Link
+                    href="/gallery"
+                    className="text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Gallery
+                  </Link>
+                </>
+              ) : (
+                <Link
+                  href="/#pricing"
+                  className="text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  Pricing
+                </Link>
+              )}
               <Link
                 href="/#testimonials"
                 className="text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
